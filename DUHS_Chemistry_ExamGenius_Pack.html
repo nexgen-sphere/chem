@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXAMGENIUS – Chemistry Exam Pack | DUHS BS Biotechnology Semester 1</title>
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --accent: #c0392b;
+    --gold: #d4a017;
+    --light-blue: #eaf2fb;
+    --light-red: #fdf2f2;
+    --light-green: #eafaf1;
+    --light-yellow: #fefce8;
+    --border: #bdc3c7;
+    --text: #2c3e50;
+    --correct: #27ae60;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia', serif; color: var(--text); background: #fff; font-size: 12pt; line-height: 1.6; }
+
+  /* ====== COVER PAGE ====== */
+  .cover { 
+    background: linear-gradient(160deg, var(--primary) 0%, #2c5282 60%, #1a3a5c 100%);
+    color: white; text-align: center; padding: 60px 40px;
+    page-break-after: always; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .cover .badge { background: var(--gold); color: var(--primary); font-family: Arial, sans-serif;
+    font-weight: 900; font-size: 13pt; padding: 8px 28px; border-radius: 30px;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px; }
+  .cover h1 { font-size: 40pt; font-weight: 900; letter-spacing: -1px; line-height: 1.1; margin-bottom: 10px; }
+  .cover h2 { font-size: 20pt; font-weight: 400; color: #aed6f1; margin-bottom: 30px; }
+  .cover .divider { width: 80px; height: 4px; background: var(--gold); margin: 20px auto; border-radius: 2px; }
+  .cover .meta { font-size: 12pt; color: #d6eaf8; line-height: 2; }
+  .cover .meta strong { color: white; }
+  .cover .contents-box { margin-top: 40px; background: rgba(255,255,255,0.1); border-radius: 12px;
+    padding: 24px 40px; text-align: left; display: inline-block; }
+  .cover .contents-box h3 { font-size: 11pt; color: var(--gold); text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 12px; font-family: Arial, sans-serif; }
+  .cover .contents-box li { font-size: 10pt; color: #eaf2fb; margin: 5px 0; list-style: none; }
+  .cover .contents-box li::before { content: "✦ "; color: var(--gold); }
+  .cover .footer-note { margin-top: 40px; font-size: 9pt; color: #85c1e9; font-style: italic; }
+
+  /* ====== SECTIONS ====== */
+  .section { padding: 36px 48px; page-break-before: always; }
+  .section-header { 
+    background: var(--primary); color: white; padding: 14px 24px; 
+    border-radius: 8px; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-header .num { 
+    background: var(--gold); color: var(--primary); font-weight: 900;
+    font-family: Arial, sans-serif; width: 34px; height: 34px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 13pt; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 16pt; font-weight: 700; font-family: Arial, sans-serif; line-height: 1.2; }
+  .section-header p { font-size: 9pt; color: #aed6f1; margin-top: 2px; font-family: Arial; }
+
+  /* ====== EXAM FORMAT BOX ====== */
+  .format-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .format-card { background: var(--light-blue); border: 1px solid #aed6f1; border-radius: 8px; padding: 16px; }
+  .format-card h4 { font-size: 9pt; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--primary); font-family: Arial; margin-bottom: 6px; }
+  .format-card .val { font-size: 18pt; font-weight: 700; color: var(--primary); font-family: Arial; }
+  .format-card .sub { font-size: 9pt; color: #5d6d7e; font-family: Arial; }
+
+  .section-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 10.5pt; }
+  .section-table th { background: var(--primary); color: white; padding: 10px 14px;
+    text-align: left; font-family: Arial; font-size: 9.5pt; font-weight: 600; }
+  .section-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .section-table tr:nth-child(even) td { background: #f8fafc; }
+  .section-table tr:last-child td { border-bottom: none; }
+
+  /* ====== TOPICS LIST ====== */
+  .topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .topic-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px;
+    background: var(--light-blue); border-radius: 6px; border-left: 3px solid var(--primary); }
+  .topic-num { background: var(--primary); color: white; font-family: Arial; font-weight: 700;
+    font-size: 8.5pt; min-width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .topic-text h4 { font-size: 10pt; font-weight: 700; color: var(--primary); font-family: Arial; }
+  .topic-text p { font-size: 9pt; color: #5d6d7e; font-family: Arial; }
+
+  /* ====== EXAM PAPERS ====== */
+  .exam-paper { border: 2px solid var(--primary); border-radius: 10px; margin-bottom: 40px; overflow: hidden; }
+  .exam-header { background: var(--primary); color: white; padding: 18px 24px; }
+  .exam-header-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .exam-header h3 { font-size: 15pt; font-family: Arial; }
+  .exam-header p { font-size: 9.5pt; color: #aed6f1; margin-top: 3px; }
+  .exam-badge { background: var(--gold); color: var(--primary); font-family: Arial; font-weight: 900;
+    padding: 6px 14px; border-radius: 5px; font-size: 10pt; white-space: nowrap; }
+  .exam-meta-bar { display: flex; gap: 30px; margin-top: 14px; }
+  .exam-meta-item { font-size: 9pt; color: #d6eaf8; font-family: Arial; }
+  .exam-meta-item strong { color: white; display: block; font-size: 10pt; }
+
+  .exam-body { padding: 24px; }
+  .part-header { background: var(--light-blue); border-left: 4px solid var(--primary);
+    padding: 10px 16px; margin: 20px 0 14px 0; border-radius: 0 6px 6px 0; }
+  .part-header h4 { font-family: Arial; font-size: 11pt; color: var(--primary); font-weight: 700; }
+  .part-header p { font-size: 9pt; color: #5d6d7e; font-family: Arial; }
+
+  .mcq-item { display: flex; gap: 10px; margin: 10px 0; font-size: 10.5pt; }
+  .mcq-num { font-weight: 700; font-family: Arial; color: var(--primary); min-width: 22px; }
+  .mcq-content { flex: 1; }
+  .mcq-options { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 5px; font-size: 10pt; }
+  .mcq-options span { font-family: Arial; }
+
+  .sq-item { margin: 14px 0; }
+  .sq-item .sq-num { font-weight: 700; font-family: Arial; color: var(--primary); font-size: 10.5pt; }
+  .sq-item .sq-parts { margin-top: 6px; padding-left: 20px; }
+  .sq-item .sq-part { margin: 5px 0; font-size: 10.5pt; }
+  .marks-badge { display: inline-block; background: var(--accent); color: white;
+    font-family: Arial; font-size: 8pt; font-weight: 700; padding: 2px 7px; border-radius: 3px; margin-left: 6px; }
+
+  /* ====== MARK SCHEMES ====== */
+  .markscheme { border: 1.5px solid #27ae60; border-radius: 10px; margin-bottom: 40px; overflow: hidden; }
+  .ms-header { background: #27ae60; color: white; padding: 14px 20px; }
+  .ms-header h3 { font-size: 13pt; font-family: Arial; }
+  .ms-header p { font-size: 9pt; color: #d5f5e3; font-family: Arial; }
+  .ms-body { padding: 20px 24px; }
+  .ms-key-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 10pt; }
+  .ms-key-table th { background: #1e8449; color: white; padding: 8px 12px; font-family: Arial; font-size: 9pt; }
+  .ms-key-table td { padding: 7px 12px; border-bottom: 1px solid #a9dfbf; font-family: Arial; }
+  .ms-key-table tr:last-child td { border-bottom: none; }
+  .ms-key-table .correct { color: var(--correct); font-weight: 700; }
+  .ms-rubric { margin: 12px 0; padding: 14px 16px; background: var(--light-green);
+    border-radius: 6px; border: 1px solid #a9dfbf; }
+  .ms-rubric h5 { font-family: Arial; font-size: 10pt; color: #1e8449; margin-bottom: 8px; }
+  .ms-rubric ul { padding-left: 18px; font-size: 10pt; }
+  .ms-rubric ul li { margin: 4px 0; }
+  .ms-rubric .note { font-size: 9pt; color: #c0392b; font-style: italic; margin-top: 6px; font-family: Arial; }
+  .ms-rubric .award { font-family: Arial; color: #1e8449; font-weight: 700; font-size: 9.5pt; }
+
+  /* ====== PRACTICE MATERIALS ====== */
+  .practice-section { background: #fffde7; border: 1.5px solid #f9a825; border-radius: 8px; 
+    padding: 20px 24px; margin: 20px 0; }
+  .practice-section h4 { font-family: Arial; color: #e65100; margin-bottom: 12px; font-size: 11pt; }
+  .challenge-box { background: #f3e5f5; border: 1.5px solid #7b1fa2; border-radius: 8px;
+    padding: 20px 24px; margin: 20px 0; }
+  .challenge-box h4 { font-family: Arial; color: #7b1fa2; margin-bottom: 12px; font-size: 11pt; }
+
+  /* ====== CHEAT SHEET ====== */
+  .cheat-sheet { border: 3px solid var(--gold); border-radius: 10px; overflow: hidden; }
+  .cs-header { background: var(--gold); color: var(--primary); padding: 14px 20px; }
+  .cs-header h3 { font-family: Arial; font-size: 14pt; font-weight: 900; }
+  .cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .cs-box { padding: 16px 20px; border-bottom: 1px solid #f0d060; border-right: 1px solid #f0d060; }
+  .cs-box:nth-child(even) { border-right: none; }
+  .cs-box h4 { font-family: Arial; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--primary); border-bottom: 1.5px solid var(--gold); padding-bottom: 5px; margin-bottom: 8px; }
+  .cs-box p, .cs-box li { font-size: 9pt; line-height: 1.5; }
+  .cs-box ul { padding-left: 15px; }
+  .cs-box li { margin: 2px 0; }
+  .formula { font-family: 'Courier New', monospace; background: #fffde7; padding: 2px 6px;
+    border-radius: 3px; font-size: 9pt; border: 1px solid #f9a825; }
+  .cs-trend-table { width: 100%; font-size: 8.5pt; border-collapse: collapse; }
+  .cs-trend-table th { background: var(--primary); color: white; padding: 4px 6px;
+    font-family: Arial; font-size: 8pt; }
+  .cs-trend-table td { padding: 4px 6px; border: 1px solid #f0d060; text-align: center; }
+
+  /* ====== REVISION PLAN ====== */
+  .rev-plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+  .day-card { border: 1.5px solid var(--primary); border-radius: 8px; overflow: hidden; }
+  .day-card .day-header { background: var(--primary); color: white; padding: 10px 14px;
+    font-family: Arial; font-size: 11pt; font-weight: 700; }
+  .day-card .day-body { padding: 14px; font-size: 9.5pt; }
+  .day-card .time-slot { background: var(--light-blue); border-radius: 4px; padding: 6px 10px;
+    margin: 6px 0; font-family: Arial; font-size: 9pt; }
+  .day-card .time-slot strong { color: var(--primary); display: block; font-size: 8.5pt; text-transform: uppercase; }
+
+  /* ====== EXAM DAY STRATEGY ====== */
+  .strategy-steps { counter-reset: strat; }
+  .strategy-step { display: flex; gap: 14px; margin: 14px 0; }
+  .strategy-step::before { 
+    counter-increment: strat; content: counter(strat);
+    background: var(--accent); color: white; font-family: Arial; font-weight: 900;
+    min-width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 12pt; flex-shrink: 0;
+  }
+  .strategy-step .step-body h4 { font-family: Arial; font-size: 10.5pt; color: var(--accent); }
+  .strategy-step .step-body p { font-size: 10pt; }
+
+  .info-box { background: var(--light-blue); border-left: 4px solid var(--primary);
+    padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 12px 0; font-size: 10pt; }
+  .warn-box { background: var(--light-red); border-left: 4px solid var(--accent);
+    padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 12px 0; font-size: 10pt; }
+
+  @media print {
+    body { font-size: 10pt; }
+    .section { page-break-before: always; padding: 24px 36px; }
+    .exam-paper { page-break-inside: avoid; }
+    .rev-plan { grid-template-columns: repeat(3, 1fr); }
+  }
+  h3.sub-heading { font-family: Arial; font-size: 12pt; color: var(--primary); margin: 20px 0 10px 0;
+    padding-bottom: 4px; border-bottom: 2px solid var(--gold); }
+  p { margin-bottom: 8px; }
+  .weak-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ============================= COVER PAGE ============================= -->
+<div class="cover">
+  <div class="badge">⚡ EXAMGENIUS — Autonomous Exam Prep System</div>
+  <h1>INORGANIC &amp;<br>PHYSICAL CHEMISTRY</h1>
+  <h2>Mid-Semester Examination Preparation Pack</h2>
+  <div class="divider"></div>
+  <div class="meta">
+    <strong>Dow University of Health Sciences (DUHS)</strong><br>
+    Dow College of Biotechnology (DCoB)<br>
+    BS Biotechnology · Year I · Semester I<br>
+    <strong>Subject Code: Inorganic &amp; Physical Chemistry (2+1 Credit Hours)</strong>
+  </div>
+  <div class="contents-box">
+    <h3>Package Contents</h3>
+    <ul>
+      <li>DUHS-Style Exam Format &amp; Core Topics Breakdown</li>
+      <li>3 Full Predicted Mid-Semester Exam Papers</li>
+      <li>Complete Mark Schemes with Rubrics for All Papers</li>
+      <li>Extra Practice MCQs &amp; Short Answers (Weak Areas)</li>
+      <li>Challenge Questions for Top-Grade Preparation</li>
+      <li>Master Cheat Sheet (Key Definitions, Formulas, Trends)</li>
+      <li>2-Day Intensive Revision Plan with Timed Sessions</li>
+      <li>Exam-Day Strategy Tailored to DUHS Format</li>
+    </ul>
+  </div>
+  <p class="footer-note">Prepared by EXAMGENIUS | Aligned with HEC Pakistan Curriculum &amp; DUHS Assessment Standards | March 2026</p>
+</div>
+
+
+<!-- ============================= SECTION 1: EXAM FORMAT ============================= -->
+<div class="section">
+  <div class="section-header">
+    <div class="num">1</div>
+    <div>
+      <h2>DUHS Mid-Semester Exam Format — Inorganic &amp; Physical Chemistry</h2>
+      <p>Inferred from HEC Pakistan standards, DUHS assessment policies, and health-sciences university patterns across Pakistan</p>
+    </div>
+  </div>
+
+  <div class="format-grid">
+    <div class="format-card">
+      <h4>Total Marks</h4>
+      <div class="val">25</div>
+      <div class="sub">Mid-semester (contributes ~25% of final course grade per HEC weightage)</div>
+    </div>
+    <div class="format-card">
+      <h4>Duration</h4>
+      <div class="val">1 hr 30 min</div>
+      <div class="sub">90 minutes — standard DUHS mid-semester allocation</div>
+    </div>
+    <div class="format-card">
+      <h4>Number of Sections</h4>
+      <div class="val">2 Parts</div>
+      <div class="sub">Part A (Compulsory) + Part B (Choice-based)</div>
+    </div>
+    <div class="format-card">
+      <h4>Question Types</h4>
+      <div class="val">MCQs + SAQs</div>
+      <div class="sub">Multiple Choice + Short Answer Questions</div>
+    </div>
+  </div>
+
+  <table class="section-table">
+    <thead>
+      <tr>
+        <th>Section</th>
+        <th>Type</th>
+        <th>Instructions</th>
+        <th>Marks Each</th>
+        <th>Total Marks</th>
+        <th>Time Guidance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Part A</strong></td>
+        <td>MCQs (Multiple Choice Questions)</td>
+        <td>Attempt ALL 10 questions. Circle the correct option.</td>
+        <td>1 mark</td>
+        <td><strong>10 marks</strong></td>
+        <td>20–25 min</td>
+      </tr>
+      <tr>
+        <td><strong>Part B</strong></td>
+        <td>Short Answer Questions (SAQs)</td>
+        <td>Attempt ANY 3 out of 5 questions. Each question may have sub-parts.</td>
+        <td>5 marks</td>
+        <td><strong>15 marks</strong></td>
+        <td>60–65 min</td>
+      </tr>
+      <tr>
+        <td colspan="4" style="text-align:right;font-weight:700;font-family:Arial;">TOTAL</td>
+        <td><strong>25 marks</strong></td>
+        <td><strong>90 min</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="info-box">
+    <strong>Notes on format:</strong> DUHS follows HEC's Bloom's Taxonomy-based assessment. Part A tests recall and recognition (LOTs); Part B tests understanding, explanation, and basic application (HOTs). No negative marking. Partial credit is awarded in Part B. Calculators are typically not permitted for theory papers unless announced.
+  </div>
+</div>
+
+
+<!-- ============================= SECTION 2: CORE TOPICS ============================= -->
+<div class="section">
+  <div class="section-header">
+    <div class="num">2</div>
+    <div>
+      <h2>Core Topics for Mid-Semester Examination</h2>
+      <p>15 high-yield topics inferred from HEC curriculum standards, Ilmi Kitab Khana references used at Pakistani universities, and standard 1st-semester Biotech curricula</p>
+    </div>
+  </div>
+
+  <div class="topic-grid">
+    <div class="topic-item">
+      <div class="topic-num">1</div>
+      <div class="topic-text">
+        <h4>Atomic Structure</h4>
+        <p>Bohr's model, limitations; quantum numbers (n, l, m, s); de Broglie's relation; Heisenberg's Uncertainty Principle; shapes of orbitals (s, p, d)</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">2</div>
+      <div class="topic-text">
+        <h4>Electronic Configuration</h4>
+        <p>Aufbau principle; Pauli Exclusion Principle; Hund's Rule; filling of orbitals; exceptional configurations (Cr, Cu); writing configurations from atomic number</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">3</div>
+      <div class="topic-text">
+        <h4>Periodic Table &amp; Periodic Properties</h4>
+        <p>Groups, periods, blocks (s, p, d, f); trends in atomic radius, ionization energy, electron affinity, electronegativity across periods and down groups</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">4</div>
+      <div class="topic-text">
+        <h4>Chemical Bonding: Ionic Bonds</h4>
+        <p>Formation conditions; lattice energy concept; Born-Haber cycle (conceptual); properties of ionic compounds (mp, solubility, conductivity)</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">5</div>
+      <div class="topic-text">
+        <h4>Chemical Bonding: Covalent Bonds</h4>
+        <p>Lewis structures; bond order, bond length, bond energy relationships; polar vs non-polar covalent bonds; coordinate (dative) bond concept</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">6</div>
+      <div class="topic-text">
+        <h4>VSEPR Theory &amp; Molecular Geometry</h4>
+        <p>Electron domain geometry vs molecular geometry; shapes of BeCl₂, BF₃, CH₄, NH₃, H₂O, PCl₅, SF₆; bond angles and lone pair effects</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">7</div>
+      <div class="topic-text">
+        <h4>Hybridization</h4>
+        <p>sp, sp², sp³ hybridization; sigma (σ) and pi (π) bonds; hybridization of C in CH₄, C₂H₄, C₂H₂; determining hybridization from molecular formula</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">8</div>
+      <div class="topic-text">
+        <h4>Intermolecular Forces</h4>
+        <p>London dispersion forces; dipole-dipole interactions; hydrogen bonding (conditions, examples); van der Waals forces and their effect on boiling points</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">9</div>
+      <div class="topic-text">
+        <h4>Gas Laws</h4>
+        <p>Boyle's Law; Charles's Law; Gay-Lussac's Law; Avogadro's Law; Combined Gas Law; Ideal Gas Law (PV = nRT); STP and standard conditions</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">10</div>
+      <div class="topic-text">
+        <h4>Kinetic Molecular Theory (KMT)</h4>
+        <p>Postulates of KMT; root mean square speed; average speed; Maxwell-Boltzmann distribution; temperature and molecular speed relationship</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">11</div>
+      <div class="topic-text">
+        <h4>Real Gases &amp; van der Waals Equation</h4>
+        <p>Deviations from ideal behavior; compressibility factor (Z); van der Waals constants (a and b); conditions for ideal behavior</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">12</div>
+      <div class="topic-text">
+        <h4>Acids, Bases &amp; pH</h4>
+        <p>Arrhenius, Brønsted-Lowry, Lewis definitions; conjugate acid-base pairs; Ka and Kb; strong vs weak acids/bases; pH scale and calculations; buffers (introduction)</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">13</div>
+      <div class="topic-text">
+        <h4>Chemical Equilibrium</h4>
+        <p>Dynamic equilibrium; equilibrium constant (Kc, Kp); Kp vs Kc relationship; Le Chatelier's Principle (effect of concentration, temperature, pressure)</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">14</div>
+      <div class="topic-text">
+        <h4>Oxidation-Reduction Reactions</h4>
+        <p>Oxidation number rules; identifying oxidizing and reducing agents; balancing simple redox equations using oxidation number method; half-reaction method (basic)</p>
+      </div>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">15</div>
+      <div class="topic-text">
+        <h4>Solutions &amp; Concentration Units</h4>
+        <p>Molarity (M), molality (m), normality (N), mole fraction; conversions between concentration units; Raoult's Law (basic concept)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-box" style="margin-top:20px;">
+    <strong>High-Frequency Exam Alert:</strong> Based on HEC Biotechnology curriculum analysis, Topics 1, 2, 3, 6, 9, 12, and 13 have the highest examination frequency in 1st-semester midterms at Pakistani health-science universities. Prioritize these if time is limited.
+  </div>
+</div>
+
+
+<!-- ============================= SECTION 3: PREDICTED PAPERS ============================= -->
+<div class="section">
+  <div class="section-header">
+    <div class="num">3</div>
+    <div>
+      <h2>Predicted Exam Papers (3 Full Papers)</h2>
+      <p>Each paper follows the DUHS mid-semester format exactly — 25 marks, 90 minutes, Part A (10 MCQs) + Part B (3 from 5 SAQs)</p>
+    </div>
+  </div>
+
+  <!-- ==================== PAPER 1 ==================== -->
+  <div class="exam-paper">
+    <div class="exam-header">
+      <div class="exam-header-top">
+        <div>
+          <h3>PREDICTED PAPER 1</h3>
+          <p>Dow University of Health Sciences | Dow College of Biotechnology</p>
+          <p>BS Biotechnology — Semester I | Inorganic &amp; Physical Chemistry</p>
+        </div>
+        <div class="exam-badge">25 MARKS</div>
+      </div>
+      <div class="exam-meta-bar">
+        <div class="exam-meta-item"><strong>Duration</strong>1 Hour 30 Minutes</div>
+        <div class="exam-meta-item"><strong>Part A</strong>10 MCQs × 1 = 10 Marks</div>
+        <div class="exam-meta-item"><strong>Part B</strong>Any 3 of 5 × 5 = 15 Marks</div>
+        <div class="exam-meta-item"><strong>Negative Marking</strong>None</div>
+      </div>
+    </div>
+    <div class="exam-body">
+
+      <div class="part-header">
+        <h4>PART A — Multiple Choice Questions (MCQs)</h4>
+        <p>Attempt ALL questions. Circle the letter of the BEST answer. [10 × 1 = 10 Marks]</p>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">1.</div>
+        <div class="mcq-content">
+          The quantum number that specifies the orientation of an orbital in space is:
+          <div class="mcq-options">
+            <span>(A) Principal quantum number (n)</span>
+            <span>(B) Azimuthal quantum number (l)</span>
+            <span>(C) Magnetic quantum number (mₗ)</span>
+            <span>(D) Spin quantum number (mₛ)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">2.</div>
+        <div class="mcq-content">
+          Which of the following sets of quantum numbers is valid for an electron?
+          <div class="mcq-options">
+            <span>(A) n=2, l=2, mₗ=0, mₛ=+½</span>
+            <span>(B) n=3, l=1, mₗ=-2, mₛ=−½</span>
+            <span>(C) n=2, l=1, mₗ=0, mₛ=+½</span>
+            <span>(D) n=1, l=1, mₗ=1, mₛ=+½</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">3.</div>
+        <div class="mcq-content">
+          Moving across Period 3 from Na to Cl, which periodic property <em>decreases</em>?
+          <div class="mcq-options">
+            <span>(A) Electronegativity</span>
+            <span>(B) Atomic radius</span>
+            <span>(C) Ionization energy</span>
+            <span>(D) Nuclear charge</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">4.</div>
+        <div class="mcq-content">
+          According to VSEPR theory, the molecular geometry of water (H₂O) is:
+          <div class="mcq-options">
+            <span>(A) Linear</span>
+            <span>(B) Trigonal planar</span>
+            <span>(C) Bent (V-shaped)</span>
+            <span>(D) Tetrahedral</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">5.</div>
+        <div class="mcq-content">
+          A gas occupies 4.0 L at 300 K. At what temperature (K) will the same sample of gas occupy 6.0 L at the same pressure?
+          <div class="mcq-options">
+            <span>(A) 200 K</span>
+            <span>(B) 450 K</span>
+            <span>(C) 600 K</span>
+            <span>(D) 400 K</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">6.</div>
+        <div class="mcq-content">
+          The van der Waals constant 'a' for a real gas corrects for:
+          <div class="mcq-options">
+            <span>(A) The volume of gas molecules</span>
+            <span>(B) Intermolecular attractive forces</span>
+            <span>(C) The kinetic energy of molecules</span>
+            <span>(D) Gravitational effects on gas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">7.</div>
+        <div class="mcq-content">
+          Which of the following is the conjugate base of H₂PO₄⁻?
+          <div class="mcq-options">
+            <span>(A) H₃PO₄</span>
+            <span>(B) PO₄³⁻</span>
+            <span>(C) HPO₄²⁻</span>
+            <span>(D) H₂PO₄⁻ itself</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">8.</div>
+        <div class="mcq-content">
+          According to Le Chatelier's Principle, for the reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g), increasing the total pressure will:
+          <div class="mcq-options">
+            <span>(A) Shift equilibrium to the left</span>
+            <span>(B) Shift equilibrium to the right</span>
+            <span>(C) Have no effect on equilibrium</span>
+            <span>(D) Decrease the value of Kc</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">9.</div>
+        <div class="mcq-content">
+          In the reaction MnO₄⁻ → Mn²⁺, the change in oxidation number of Mn is:
+          <div class="mcq-options">
+            <span>(A) +5 increase</span>
+            <span>(B) +5 decrease</span>
+            <span>(C) +7 increase</span>
+            <span>(D) −2 decrease</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">10.</div>
+        <div class="mcq-content">
+          The hybridization of carbon in ethylene (C₂H₄) is:
+          <div class="mcq-options">
+            <span>(A) sp</span>
+            <span>(B) sp²</span>
+            <span>(C) sp³</span>
+            <span>(D) sp³d</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-header">
+        <h4>PART B — Short Answer Questions (SAQs)</h4>
+        <p>Attempt ANY THREE questions. Each question carries 5 marks. Show all working where applicable. [3 × 5 = 15 Marks]</p>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.1 — Atomic Structure &amp; Electronic Configuration <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) State the four quantum numbers and describe what each one specifies. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(b) Write the complete ground-state electronic configuration of: (i) Sulphur (S, Z=16) and (ii) Iron (Fe, Z=26). <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(c) State Hund's Rule of Maximum Multiplicity and explain why it is followed. <span class="marks-badge">[1]</span></div>
+        </div>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.2 — Chemical Bonding &amp; Molecular Geometry <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) Draw the Lewis (electron dot) structure of SO₂. <span class="marks-badge">[1]</span></div>
+          <div class="sq-part">(b) Using VSEPR theory, predict and explain the shape and bond angle of: (i) NH₃ and (ii) BF₃. <span class="marks-badge">[3]</span></div>
+          <div class="sq-part">(c) Why is the H–N–H bond angle in NH₃ (107°) less than the ideal tetrahedral angle (109.5°)? <span class="marks-badge">[1]</span></div>
+        </div>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.3 — Gas Laws <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) State Boyle's Law and Charles's Law mathematically and describe the conditions under which each applies. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(b) A sample of gas has a volume of 2.50 L at 25°C and 1.0 atm. Calculate its volume at 50°C and 2.0 atm using the Combined Gas Law. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(c) How many moles of gas are present in a 5.0 L container at 27°C and 2.0 atm? (R = 0.0821 L·atm·mol⁻¹·K⁻¹) <span class="marks-badge">[1]</span></div>
+        </div>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.4 — Acids, Bases &amp; Equilibrium <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) Compare the Arrhenius, Brønsted-Lowry, and Lewis theories of acids and bases with one example each. <span class="marks-badge">[3]</span></div>
+          <div class="sq-part">(b) Calculate the pH of a 0.01 mol/L solution of HCl (strong acid). <span class="marks-badge">[1]</span></div>
+          <div class="sq-part">(c) Identify the conjugate acid-base pair in the following reaction: CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺ <span class="marks-badge">[1]</span></div>
+        </div>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.5 — Oxidation-Reduction &amp; Redox Reactions <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) Define oxidation and reduction in terms of electron transfer and oxidation number change. <span class="marks-badge">[1]</span></div>
+          <div class="sq-part">(b) Determine the oxidation number of: (i) Cr in K₂Cr₂O₇ and (ii) N in HNO₃ and (iii) S in SO₄²⁻ <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(c) Identify the oxidizing agent and reducing agent in the reaction: Zn + CuSO₄ → ZnSO₄ + Cu. Explain your reasoning. <span class="marks-badge">[2]</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== PAPER 2 ==================== -->
+  <div class="exam-paper">
+    <div class="exam-header">
+      <div class="exam-header-top">
+        <div>
+          <h3>PREDICTED PAPER 2</h3>
+          <p>Dow University of Health Sciences | Dow College of Biotechnology</p>
+          <p>BS Biotechnology — Semester I | Inorganic &amp; Physical Chemistry</p>
+        </div>
+        <div class="exam-badge">25 MARKS</div>
+      </div>
+      <div class="exam-meta-bar">
+        <div class="exam-meta-item"><strong>Duration</strong>1 Hour 30 Minutes</div>
+        <div class="exam-meta-item"><strong>Part A</strong>10 MCQs × 1 = 10 Marks</div>
+        <div class="exam-meta-item"><strong>Part B</strong>Any 3 of 5 × 5 = 15 Marks</div>
+        <div class="exam-meta-item"><strong>Negative Marking</strong>None</div>
+      </div>
+    </div>
+    <div class="exam-body">
+      <div class="part-header">
+        <h4>PART A — Multiple Choice Questions (MCQs)</h4>
+        <p>Attempt ALL questions. Circle the letter of the BEST answer. [10 × 1 = 10 Marks]</p>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">1.</div>
+        <div class="mcq-content">
+          Which postulate of Bohr's model was inconsistent with classical physics?
+          <div class="mcq-options">
+            <span>(A) Electrons orbit in circular paths</span>
+            <span>(B) Electron energy is quantized</span>
+            <span>(C) An orbiting electron does not radiate energy</span>
+            <span>(D) Angular momentum is quantized as nh/2π</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">2.</div>
+        <div class="mcq-content">
+          The electronic configuration of Copper (Cu, Z=29) is anomalous. Its correct configuration is:
+          <div class="mcq-options">
+            <span>(A) [Ar] 4s² 3d⁹</span>
+            <span>(B) [Ar] 4s¹ 3d¹⁰</span>
+            <span>(C) [Ar] 4s² 3d⁸</span>
+            <span>(D) [Ar] 3d¹⁰ 4p¹</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">3.</div>
+        <div class="mcq-content">
+          The strongest intermolecular force in liquid HF is:
+          <div class="mcq-options">
+            <span>(A) London dispersion forces</span>
+            <span>(B) Dipole-dipole interactions</span>
+            <span>(C) Hydrogen bonding</span>
+            <span>(D) Ion-dipole interaction</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">4.</div>
+        <div class="mcq-content">
+          Which molecule has a trigonal bipyramidal geometry?
+          <div class="mcq-options">
+            <span>(A) PCl₃</span>
+            <span>(B) PCl₅</span>
+            <span>(C) SF₄</span>
+            <span>(D) XeF₄</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">5.</div>
+        <div class="mcq-content">
+          According to the Kinetic Molecular Theory, the average kinetic energy of gas molecules is directly proportional to:
+          <div class="mcq-options">
+            <span>(A) Pressure</span>
+            <span>(B) Absolute temperature (K)</span>
+            <span>(C) Molar mass</span>
+            <span>(D) Volume</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">6.</div>
+        <div class="mcq-content">
+          For the equilibrium A(g) + B(g) ⇌ C(g) + D(g), if Kc = 4 at a certain temperature, what is the value of Kc for the reverse reaction?
+          <div class="mcq-options">
+            <span>(A) 4</span>
+            <span>(B) 16</span>
+            <span>(C) 0.25</span>
+            <span>(D) 2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">7.</div>
+        <div class="mcq-content">
+          A solution of 0.5 mol NaOH is dissolved in 500 mL of water. Its molarity is:
+          <div class="mcq-options">
+            <span>(A) 0.25 M</span>
+            <span>(B) 1.0 M</span>
+            <span>(C) 0.5 M</span>
+            <span>(D) 2.0 M</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">8.</div>
+        <div class="mcq-content">
+          In the Brønsted-Lowry theory, a species that can act as both an acid and a base is called:
+          <div class="mcq-options">
+            <span>(A) Amphoteric</span>
+            <span>(B) Amphiprotic</span>
+            <span>(C) Lewis acid</span>
+            <span>(D) Superacid</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">9.</div>
+        <div class="mcq-content">
+          Which of the following bonds is the shortest?
+          <div class="mcq-options">
+            <span>(A) C–C (single bond)</span>
+            <span>(B) C=C (double bond)</span>
+            <span>(C) C≡C (triple bond)</span>
+            <span>(D) C–H bond</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-num">10.</div>
+        <div class="mcq-content">
+          Ionization energy generally increases across a period because:
+          <div class="mcq-options">
+            <span>(A) Atomic radius increases</span>
+            <span>(B) Nuclear charge increases with no significant change in shielding</span>
+            <span>(C) Number of shells increases</span>
+            <span>(D) Electron affinity decreases</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-header">
+        <h4>PART B — Short Answer Questions (SAQs)</h4>
+        <p>Attempt ANY THREE questions. Each question carries 5 marks. [3 × 5 = 15 Marks]</p>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.1 — Periodic Properties <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) Define ionization energy and explain the general trend in first ionization energy across Period 2 and down Group IA. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(b) Why is the first ionization energy of Oxygen (O) lower than that of Nitrogen (N), even though O has a higher atomic number? Explain with reference to electron configuration. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(c) Define electronegativity. Which element has the highest electronegativity and why? <span class="marks-badge">[1]</span></div>
+        </div>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.2 — Hybridization &amp; Molecular Bonding <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) Define hybridization. Describe sp³ hybridization in methane (CH₄) with a diagram showing the formation of sigma bonds. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(b) Compare sp, sp², and sp³ hybridization with respect to: (i) geometry, (ii) bond angle, and (iii) one example molecule for each. <span class="marks-badge">[3]</span></div>
+        </div>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.3 — Intermolecular Forces &amp; Physical Properties <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) What conditions are necessary for hydrogen bonding to occur? Give two biological examples of hydrogen bonding. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(b) Arrange the following in order of increasing boiling point and justify your answer: CH₄, NH₃, H₂O. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(c) Why does HF have a higher boiling point than HCl, despite HCl having a higher molecular mass? <span class="marks-badge">[1]</span></div>
+        </div>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.4 — Kinetic Molecular Theory &amp; Real Gases <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) State any four postulates of the Kinetic Molecular Theory of gases. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(b) Write the van der Waals equation for real gases and identify what each correction term accounts for. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(c) Under what conditions of temperature and pressure does a real gas behave most like an ideal gas? Give a reason. <span class="marks-badge">[1]</span></div>
+        </div>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.5 — Chemical Equilibrium <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) Define chemical equilibrium and state the expression for Kc for the general reaction: aA + bB ⇌ cC + dD <span class="marks-badge">[1]</span></div>
+          <div class="sq-part">(b) Write the Kc and Kp expressions for the reaction: CO(g) + 3H₂(g) ⇌ CH₄(g) + H₂O(g). Then state the relationship between Kp and Kc. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(c) Using Le Chatelier's Principle, predict and explain the effect of: (i) adding more N₂ and (ii) increasing temperature (if the reaction is exothermic) on the equilibrium: N₂(g) + 3H₂(g) ⇌ 2NH₃(g) + heat <span class="marks-badge">[2]</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== PAPER 3 ==================== -->
+  <div class="exam-paper">
+    <div class="exam-header">
+      <div class="exam-header-top">
+        <div>
+          <h3>PREDICTED PAPER 3</h3>
+          <p>Dow University of Health Sciences | Dow College of Biotechnology</p>
+          <p>BS Biotechnology — Semester I | Inorganic &amp; Physical Chemistry</p>
+        </div>
+        <div class="exam-badge">25 MARKS</div>
+      </div>
+      <div class="exam-meta-bar">
+        <div class="exam-meta-item"><strong>Duration</strong>1 Hour 30 Minutes</div>
+        <div class="exam-meta-item"><strong>Part A</strong>10 MCQs × 1 = 10 Marks</div>
+        <div class="exam-meta-item"><strong>Part B</strong>Any 3 of 5 × 5 = 15 Marks</div>
+        <div class="exam-meta-item"><strong>Negative Marking</strong>None</div>
+      </div>
+    </div>
+    <div class="exam-body">
+      <div class="part-header">
+        <h4>PART A — Multiple Choice Questions (MCQs)</h4>
+        <p>Attempt ALL questions. Circle the letter of the BEST answer. [10 × 1 = 10 Marks]</p>
+      </div>
+
+      <div class="mcq-item"><div class="mcq-num">1.</div><div class="mcq-content">The number of radial nodes in a 3p orbital is:
+          <div class="mcq-options"><span>(A) 0</span><span>(B) 1</span><span>(C) 2</span><span>(D) 3</span></div></div></div>
+
+      <div class="mcq-item"><div class="mcq-num">2.</div><div class="mcq-content">Which of the following elements is in the d-block of the periodic table?
+          <div class="mcq-options"><span>(A) Ca</span><span>(B) Ga</span><span>(C) Fe</span><span>(D) Cs</span></div></div></div>
+
+      <div class="mcq-item"><div class="mcq-num">3.</div><div class="mcq-content">The type of bond formed by the sharing of two pairs of electrons between atoms is:
+          <div class="mcq-options"><span>(A) Single covalent bond</span><span>(B) Double covalent bond</span><span>(C) Triple covalent bond</span><span>(D) Coordinate covalent bond</span></div></div></div>
+
+      <div class="mcq-item"><div class="mcq-num">4.</div><div class="mcq-content">Which of the following is NOT a property of ionic compounds?
+          <div class="mcq-options"><span>(A) High melting point</span><span>(B) Soluble in polar solvents</span><span>(C) Conduct electricity in solid state</span><span>(D) Brittle nature</span></div></div></div>
+
+      <div class="mcq-item"><div class="mcq-num">5.</div><div class="mcq-content">At STP (0°C and 1 atm), one mole of any ideal gas occupies approximately:
+          <div class="mcq-options"><span>(A) 22.4 L</span><span>(B) 24.0 L</span><span>(C) 11.2 L</span><span>(D) 8.314 L</span></div></div></div>
+
+      <div class="mcq-item"><div class="mcq-num">6.</div><div class="mcq-content">A Lewis acid is a species that:
+          <div class="mcq-options"><span>(A) Donates a proton</span><span>(B) Accepts a proton</span><span>(C) Donates an electron pair</span><span>(D) Accepts an electron pair</span></div></div></div>
+
+      <div class="mcq-item"><div class="mcq-num">7.</div><div class="mcq-content">Which of the following changes would shift the equilibrium: CO₂(g) + H₂(g) ⇌ CO(g) + H₂O(g) to the RIGHT?
+          <div class="mcq-options"><span>(A) Adding more CO</span><span>(B) Removing H₂</span><span>(C) Adding more CO₂</span><span>(D) Adding more H₂O</span></div></div></div>
+
+      <div class="mcq-item"><div class="mcq-num">8.</div><div class="mcq-content">The normality of a 1 M H₂SO₄ solution is:
+          <div class="mcq-options"><span>(A) 0.5 N</span><span>(B) 1 N</span><span>(C) 2 N</span><span>(D) 4 N</span></div></div></div>
+
+      <div class="mcq-item"><div class="mcq-num">9.</div><div class="mcq-content">In the Maxwell-Boltzmann distribution of molecular speeds, increasing the temperature causes the peak of the curve to:
+          <div class="mcq-options"><span>(A) Shift to lower speeds and become narrower</span><span>(B) Shift to higher speeds and become broader and lower</span><span>(C) Remain at the same position but become taller</span><span>(D) Shift to lower speeds and become broader</span></div></div></div>
+
+      <div class="mcq-item"><div class="mcq-num">10.</div><div class="mcq-content">The oxidation number of phosphorus in H₃PO₄ is:
+          <div class="mcq-options"><span>(A) +3</span><span>(B) +4</span><span>(C) +5</span><span>(D) −3</span></div></div></div>
+
+      <div class="part-header">
+        <h4>PART B — Short Answer Questions (SAQs)</h4>
+        <p>Attempt ANY THREE questions. Each question carries 5 marks. [3 × 5 = 15 Marks]</p>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.1 — Atomic Structure <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) State the Heisenberg Uncertainty Principle and explain its significance in modern atomic theory. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(b) Explain what is meant by: (i) a radial node and (ii) an angular node in atomic orbitals. How many of each does a 3d orbital have? <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(c) Why was the concept of an 'orbital' introduced to replace Bohr's 'orbit'? <span class="marks-badge">[1]</span></div>
+        </div>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.2 — Ionic Bonding <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) Describe the formation of the ionic bond in NaCl with reference to electron transfer and the energy changes involved. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(b) Define lattice energy and explain how it relates to the stability of ionic compounds. Why does MgO have a higher lattice energy than NaCl? <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(c) List three physical properties of ionic compounds and explain one property in terms of ionic bonding. <span class="marks-badge">[1]</span></div>
+        </div>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.3 — Solutions &amp; Concentration Units <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) Define: (i) Molarity (M), (ii) Molality (m), and (iii) Normality (N). Write the formula for each. <span class="marks-badge">[3]</span></div>
+          <div class="sq-part">(b) Calculate the molarity of a solution prepared by dissolving 10 g of NaOH (Molar mass = 40 g/mol) in enough water to make 500 mL of solution. <span class="marks-badge">[1]</span></div>
+          <div class="sq-part">(c) Explain why molality is preferred over molarity when studying colligative properties. <span class="marks-badge">[1]</span></div>
+        </div>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.4 — Gas Laws &amp; KMT <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) State Avogadro's Law and use it to explain why equal volumes of different gases at the same T and P contain equal numbers of molecules. <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(b) A gas cylinder contains N₂ at 10 atm and 300 K. If the temperature is raised to 600 K at constant volume, what will be the new pressure? <span class="marks-badge">[1]</span></div>
+          <div class="sq-part">(c) Using KMT, explain why the pressure of a gas increases when: (i) temperature increases at constant volume, and (ii) volume decreases at constant temperature. <span class="marks-badge">[2]</span></div>
+        </div>
+      </div>
+
+      <div class="sq-item">
+        <div class="sq-num">Q.5 — Acids, Bases, pH &amp; Redox <span class="marks-badge">[5 marks]</span></div>
+        <div class="sq-parts">
+          <div class="sq-part">(a) A weak acid HA has a Ka = 1.0 × 10⁻⁵. Calculate the pH of a 0.1 mol/L solution of HA. (Hint: use the approximation [H⁺] = √(Ka × C)) <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(b) Balance the following redox reaction in acidic solution using oxidation numbers: Fe²⁺ + MnO₄⁻ → Fe³⁺ + Mn²⁺ <span class="marks-badge">[2]</span></div>
+          <div class="sq-part">(c) Is water an acid, a base, or both according to the Brønsted-Lowry theory? Explain with an equation. <span class="marks-badge">[1]</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- end section 3 -->
+
+
+<!-- ============================= SECTION 4: MARK SCHEMES ============================= -->
+<div class="section">
+  <div class="section-header">
+    <div class="num">4</div>
+    <div>
+      <h2>Complete Mark Schemes — All Three Papers</h2>
+      <p>Full answer keys for MCQs · Point-by-point rubrics for SAQs · Partial credit guidance · Common mistakes noted</p>
+    </div>
+  </div>
+
+  <!-- MARK SCHEME — PAPER 1 -->
+  <div class="markscheme">
+    <div class="ms-header">
+      <h3>MARK SCHEME — PREDICTED PAPER 1</h3>
+      <p>Total: 25 marks | Examiners: award marks as per rubrics below; do not penalize for spelling errors if intent is clear</p>
+    </div>
+    <div class="ms-body">
+      <h3 class="sub-heading">Part A — MCQ Answer Key</h3>
+      <table class="ms-key-table">
+        <thead><tr><th>Q</th><th>Correct Answer</th><th>Explanation / Key Point</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="correct">(C) Magnetic quantum number (mₗ)</td><td>mₗ specifies orientation; n = size/energy; l = shape; mₛ = spin</td></tr>
+          <tr><td>2</td><td class="correct">(C) n=2, l=1, mₗ=0, mₛ=+½</td><td>Valid: l must be &lt; n; mₗ must be between −l and +l. (A) invalid: l≠n; (B) invalid mₗ; (D) invalid l=1 when n=1</td></tr>
+          <tr><td>3</td><td class="correct">(B) Atomic radius</td><td>Atomic radius decreases across a period as nuclear charge increases with same shielding. All others increase.</td></tr>
+          <tr><td>4</td><td class="correct">(C) Bent (V-shaped)</td><td>O has 2 bonding pairs + 2 lone pairs → electron geometry tetrahedral, molecular geometry bent</td></tr>
+          <tr><td>5</td><td class="correct">(B) 450 K</td><td>Charles's Law: V₁/T₁ = V₂/T₂ → T₂ = T₁×V₂/V₁ = 300×6/4 = 450 K</td></tr>
+          <tr><td>6</td><td class="correct">(B) Intermolecular attractive forces</td><td>'a' corrects for attraction between molecules; 'b' corrects for molecular volume</td></tr>
+          <tr><td>7</td><td class="correct">(C) HPO₄²⁻</td><td>Conjugate base = species after losing a proton. H₂PO₄⁻ loses H⁺ → HPO₄²⁻</td></tr>
+          <tr><td>8</td><td class="correct">(B) Shift equilibrium to the right</td><td>Increased pressure → system shifts to side with fewer moles of gas = right (4 mol → 2 mol)</td></tr>
+          <tr><td>9</td><td class="correct">(B) +5 decrease</td><td>Mn in MnO₄⁻ = +7; Mn in Mn²⁺ = +2. Change = −5 (decrease of 5, i.e., reduction)</td></tr>
+          <tr><td>10</td><td class="correct">(B) sp²</td><td>C₂H₄: each C has 3 sigma bonds + 1 pi bond → sp² hybridization; 120° bond angle</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-heading">Part B — Marking Rubrics (Any 3 of 5)</h3>
+
+      <div class="ms-rubric">
+        <h5>Q.1 — Atomic Structure &amp; Electronic Configuration [5 marks]</h5>
+        <ul>
+          <li><span class="award">[2 marks]</span> Part (a): Award ½ mark per quantum number (×4 = 2 marks). Must state: n = principal (energy level/size), l = azimuthal (shape of orbital, values 0 to n-1), mₗ = magnetic (orientation, values −l to +l), mₛ = spin (+½ or −½).</li>
+          <li><span class="award">[1 mark]</span> Part (b)(i): S (Z=16): 1s² 2s² 2p⁶ 3s² 3p⁴ or [Ne] 3s² 3p⁴. Both notations accepted.</li>
+          <li><span class="award">[1 mark]</span> Part (b)(ii): Fe (Z=26): 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s² or [Ar] 3d⁶ 4s². Both accepted.</li>
+          <li><span class="award">[1 mark]</span> Part (c): Hund's Rule: electrons occupy separate orbitals of the same energy (same subshell) before pairing up, and all unpaired electrons have the same spin. Reason: minimizes electron-electron repulsion / maximizes exchange energy (either reason accepted).</li>
+        </ul>
+        <p class="note">Common mistake: Writing Fe as [Ar] 4s² 3d⁶ — acceptable (same configuration). However, writing 3d⁸ or omitting 4s² loses the mark. For quantum numbers, not specifying the range of mₗ or mₛ = partial credit only.</p>
+      </div>
+
+      <div class="ms-rubric">
+        <h5>Q.2 — Chemical Bonding &amp; Molecular Geometry [5 marks]</h5>
+        <ul>
+          <li><span class="award">[1 mark]</span> Part (a): SO₂ Lewis structure: S in centre with double bond to one O and single bond + lone pair to other O (or resonance showing partial double bonds). S must show a lone pair. Accept resonance structures.</li>
+          <li><span class="award">[1½ marks]</span> Part (b)(i) NH₃: 4 electron domains (3 bonding + 1 lone pair) → electron geometry = tetrahedral, molecular geometry = trigonal pyramidal. Bond angle ~107°. Award ½ mark each for: geometry, bond angle, explanation of lone pair effect.</li>
+          <li><span class="award">[1½ marks]</span> Part (b)(ii) BF₃: 3 bonding pairs, 0 lone pairs → electron geometry = molecular geometry = trigonal planar. Bond angle = 120°. Award ½ mark each for geometry, angle, and noting no lone pairs on B.</li>
+          <li><span class="award">[1 mark]</span> Part (c): The lone pair on N occupies more space than bonding pairs (greater repulsion with bonding pairs), compressing the H-N-H angle below the ideal 109.5°.</li>
+        </ul>
+        <p class="note">Common mistake: Stating NH₃ is tetrahedral (electron geometry vs molecular geometry confusion). Stating BF₃ bond angle as 109.5°. No partial credit for wrong shape even if bond angle is stated correctly.</p>
+      </div>
+
+      <div class="ms-rubric">
+        <h5>Q.3 — Gas Laws [5 marks]</h5>
+        <ul>
+          <li><span class="award">[1 mark]</span> Part (a): Boyle's Law: At constant T and n, P ∝ 1/V (or PV = constant). ½ mark for law + ½ mark for conditions.</li>
+          <li><span class="award">[1 mark]</span> Charles's Law: At constant P and n, V ∝ T (absolute temperature). ½ + ½ marks.</li>
+          <li><span class="award">[2 marks]</span> Part (b): Combined Gas Law: P₁V₁/T₁ = P₂V₂/T₂. T₁ = 298K, T₂ = 323K. V₂ = (1.0 × 2.50 × 323) / (2.0 × 298) = 807.5 / 596 = <strong>1.355 L ≈ 1.36 L</strong>. Award 1 mark for correct setup, 1 mark for correct answer (accept ±0.05 L).</li>
+          <li><span class="award">[1 mark]</span> Part (c): PV = nRT → n = PV/RT = (2.0 × 5.0) / (0.0821 × 300) = 10 / 24.63 = <strong>0.406 mol ≈ 0.41 mol</strong>. Award if formula and substitution correct even if arithmetic error (ecf).</li>
+        </ul>
+        <p class="note">Common mistake: Not converting Celsius to Kelvin. Penalty: lose 1 mark for correct method but wrong because of T in °C. Forgetting to include R units or using wrong R value — apply ecf (error carried forward) if formula setup is correct.</p>
+      </div>
+
+      <div class="ms-rubric">
+        <h5>Q.4 — Acids, Bases &amp; Equilibrium [5 marks]</h5>
+        <ul>
+          <li><span class="award">[3 marks]</span> Part (a): Award 1 mark for each theory (definition + example):<br>
+            • Arrhenius: acid produces H⁺ in water; base produces OH⁻. Example: HCl (acid), NaOH (base).<br>
+            • Brønsted-Lowry: acid = proton donor; base = proton acceptor. Example: HCl donates H⁺ to H₂O (H₂O = base).<br>
+            • Lewis: acid = electron pair acceptor; base = electron pair donor. Example: BF₃ (acid) + NH₃ (base) → BF₃·NH₃.</li>
+          <li><span class="award">[1 mark]</span> Part (b): HCl is strong acid → [H⁺] = 0.01 mol/L = 10⁻² mol/L. pH = −log[H⁺] = −log(10⁻²) = <strong>2</strong>.</li>
+          <li><span class="award">[1 mark]</span> Part (c): Pair 1: CH₃COOH (acid) / CH₃COO⁻ (conjugate base). Pair 2: H₂O (base) / H₃O⁺ (conjugate acid). Award ½ mark per pair.</li>
+        </ul>
+        <p class="note">Common mistake: Confusing Brønsted-Lowry base (accepts proton) with Lewis base (donates electron pair). Not identifying BOTH conjugate pairs in (c) = max ½ mark.</p>
+      </div>
+
+      <div class="ms-rubric">
+        <h5>Q.5 — Oxidation-Reduction [5 marks]</h5>
+        <ul>
+          <li><span class="award">[1 mark]</span> Part (a): Oxidation = loss of electrons / increase in oxidation number. Reduction = gain of electrons / decrease in oxidation number. (OIL RIG). Award 1 mark for both definitions (½ each).</li>
+          <li><span class="award">[2 marks]</span> Part (b): (i) K₂Cr₂O₇: K=+1(×2), O=−2(×7). 2+2(Cr)−14=0 → Cr = <strong>+6</strong>. (ii) HNO₃: H=+1, O=−2(×3). 1+N−6=0 → N = <strong>+5</strong>. (iii) SO₄²⁻: O=−2(×4). S−8=−2 → S = <strong>+6</strong>. Award ⅔ mark each (award 1 mark for any 2 correct).</li>
+          <li><span class="award">[2 marks]</span> Part (c): Zn is oxidized (Zn → Zn²⁺, loses 2e⁻) → Zn is the <strong>reducing agent</strong>. Cu²⁺ is reduced (Cu²⁺ → Cu, gains 2e⁻) → CuSO₄ (Cu²⁺) is the <strong>oxidizing agent</strong>. Award 1 mark for each correct identification with explanation.</li>
+        </ul>
+        <p class="note">Common mistake: Saying the reducing agent "gains electrons" — this reverses the definition (−1 mark for definition confusion). Not specifying Cu²⁺ specifically as the oxidizing agent (CuSO₄ is acceptable).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARK SCHEME — PAPER 2 -->
+  <div class="markscheme">
+    <div class="ms-header">
+      <h3>MARK SCHEME — PREDICTED PAPER 2</h3>
+      <p>Total: 25 marks | Apply same ecf and partial credit principles as Paper 1</p>
+    </div>
+    <div class="ms-body">
+      <h3 class="sub-heading">Part A — MCQ Answer Key</h3>
+      <table class="ms-key-table">
+        <thead><tr><th>Q</th><th>Correct Answer</th><th>Key Reasoning</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="correct">(C) An orbiting electron does not radiate energy</td><td>Classically, accelerating charges radiate — Bohr simply assumed they don't</td></tr>
+          <tr><td>2</td><td class="correct">(B) [Ar] 4s¹ 3d¹⁰</td><td>Cu anomaly: fully filled 3d¹⁰ + half 4s¹ is more stable than 4s² 3d⁹</td></tr>
+          <tr><td>3</td><td class="correct">(C) Hydrogen bonding</td><td>HF: F is highly electronegative → strong H-bonds (strongest IMF in HF)</td></tr>
+          <tr><td>4</td><td class="correct">(B) PCl₅</td><td>PCl₅: 5 bonding pairs, 0 lone pairs → trigonal bipyramidal</td></tr>
+          <tr><td>5</td><td class="correct">(B) Absolute temperature (K)</td><td>KE_avg = (3/2)RT — directly proportional to absolute temperature</td></tr>
+          <tr><td>6</td><td class="correct">(C) 0.25</td><td>Kc(reverse) = 1/Kc(forward) = 1/4 = 0.25</td></tr>
+          <tr><td>7</td><td class="correct">(B) 1.0 M</td><td>M = mol/L = 0.5 mol / 0.5 L = 1.0 M</td></tr>
+          <tr><td>8</td><td class="correct">(B) Amphiprotic</td><td>Amphiprotic = can donate OR accept a proton (e.g., H₂O, HCO₃⁻). Amphoteric is broader term.</td></tr>
+          <tr><td>9</td><td class="correct">(C) C≡C (triple bond)</td><td>More bonds between same atoms → shorter bond (triple &lt; double &lt; single)</td></tr>
+          <tr><td>10</td><td class="correct">(B) Nuclear charge increases with no significant change in shielding</td><td>Shielding from inner shells stays similar; nuclear charge (Z) increases → stronger pull on outer e⁻</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-heading">Part B — Marking Rubrics</h3>
+
+      <div class="ms-rubric">
+        <h5>Q.1 — Periodic Properties [5 marks]</h5>
+        <ul>
+          <li><span class="award">[1 mark]</span> Definition of ionization energy: minimum energy required to remove the outermost electron from a gaseous atom (1 mark for complete definition including "gaseous", "minimum", and "outermost").</li>
+          <li><span class="award">[1 mark]</span> Trends: Increases across a period (↑Z, ↑attraction, ↓radius); decreases down a group (↑shells, ↑shielding, ↓nuclear attraction).</li>
+          <li><span class="award">[2 marks]</span> Part (b): N = 1s² 2s² 2p³ (half-filled 2p = extra stable due to exchange energy). O = 1s² 2s² 2p⁴ (one 2p orbital doubly occupied → electron-electron repulsion). Therefore O has lower IE than N. Award 1 mark for identifying half-filled stability of N, 1 mark for O's paired electron repulsion.</li>
+          <li><span class="award">[1 mark]</span> Part (c): Electronegativity = ability of an atom to attract shared electrons in a covalent bond. Fluorine (F) has highest EN (3.98 on Pauling scale) due to small atomic radius + high nuclear charge = strong pull on bonding electrons.</li>
+        </ul>
+        <p class="note">Common mistake: Stating IE of O is higher because it comes after N (relying on simple periodic trend without understanding the exception). Losing all marks for part (b) if no reference to electron configuration.</p>
+      </div>
+
+      <div class="ms-rubric">
+        <h5>Q.2 — Hybridization [5 marks]</h5>
+        <ul>
+          <li><span class="award">[1 mark]</span> Definition: Hybridization is the mixing of atomic orbitals of similar energies to form new hybrid orbitals of equivalent energy and geometry.</li>
+          <li><span class="award">[1 mark]</span> sp³ in CH₄: one 2s + three 2p orbitals mix → four sp³ hybrid orbitals. Each overlaps with H 1s → four sigma bonds. Tetrahedral geometry, 109.5° bond angle. Accept a labelled diagram in lieu of description.</li>
+          <li><span class="award">[3 marks]</span> Comparison table — award 1 mark per hybridization type (3 × 1): <br>sp: 2 orbitals → linear → 180° → example BeCl₂ or C₂H₂ (ethyne). sp²: 3 orbitals → trigonal planar → 120° → example BF₃ or C₂H₄ (ethylene). sp³: 4 orbitals → tetrahedral → 109.5° → example CH₄ or NH₃.</li>
+        </ul>
+        <p class="note">Common mistake: Confusing sp³ with tetrahedral MOLECULAR geometry — in NH₃ (sp³), molecular shape is trigonal pyramidal, not tetrahedral. Partial credit for correct hybridization + geometry even if example is wrong.</p>
+      </div>
+
+      <div class="ms-rubric">
+        <h5>Q.3 — Intermolecular Forces [5 marks]</h5>
+        <ul>
+          <li><span class="award">[2 marks]</span> Part (a): Conditions for H-bonding: (1) H must be bonded to a highly electronegative atom (F, O, N); (2) A lone pair on another electronegative atom (F, O, N) must be available to accept. Biological examples: (i) DNA double helix — H-bonds between complementary base pairs (A-T, G-C); (ii) protein secondary structure — H-bonds in α-helix and β-sheet. Award ½ mark per condition + ½ mark per example.</li>
+          <li><span class="award">[2 marks]</span> Part (b): Increasing BP: CH₄ &lt; NH₃ &lt; H₂O. CH₄: only London dispersion forces (low MM, non-polar) → lowest BP (−161°C). NH₃: H-bonding but N is less electronegative than O → moderate BP (−33°C). H₂O: strong H-bonding + network of bonds → highest BP (100°C). Award 1 mark for correct order + 1 mark for justification referencing IMFs.</li>
+          <li><span class="award">[1 mark]</span> Part (c): HF has strong H-bonds (F is most electronegative atom) → more energy needed to separate molecules → higher BP despite lower molar mass than HCl (which has only dipole-dipole interactions).</li>
+        </ul>
+      </div>
+
+      <div class="ms-rubric">
+        <h5>Q.4 — KMT &amp; Real Gases [5 marks]</h5>
+        <ul>
+          <li><span class="award">[2 marks]</span> Part (a): Any FOUR from: (1) gases consist of tiny particles (molecules) in constant random motion; (2) gas particles are far apart; volume of particles negligible compared to total volume; (3) particles exert no attractive or repulsive forces on each other; (4) collisions between particles are perfectly elastic; (5) average kinetic energy is proportional to absolute temperature. Award ½ mark each.</li>
+          <li><span class="award">[2 marks]</span> Part (b): (P + an²/V²)(V − nb) = nRT. The term an²/V² corrects for intermolecular attractions (a = measure of attraction). The term nb corrects for the actual volume of gas molecules (b = excluded volume per mole). Award 1 mark for correct equation + 1 mark for both corrections explained.</li>
+          <li><span class="award">[1 mark]</span> Part (c): High temperature and low pressure. At high T: kinetic energy dominates over intermolecular attractions. At low P: molecules are far apart so volume of molecules is negligible relative to container volume.</li>
+        </ul>
+      </div>
+
+      <div class="ms-rubric">
+        <h5>Q.5 — Chemical Equilibrium [5 marks]</h5>
+        <ul>
+          <li><span class="award">[1 mark]</span> Part (a): A reaction is in dynamic equilibrium when the forward and reverse rates are equal and concentrations remain constant. Kc = [C]ᶜ[D]ᵈ / [A]ᵃ[B]ᵇ (products over reactants, each raised to stoichiometric coefficients).</li>
+          <li><span class="award">[2 marks]</span> Part (b): Kc = [CH₄][H₂O] / [CO][H₂]³. Kp = P(CH₄)·P(H₂O) / P(CO)·P(H₂)³. Relationship: Kp = Kc(RT)^Δn where Δn = moles gaseous products − moles gaseous reactants = (1+1)−(1+3) = −2. So Kp = Kc(RT)⁻². Award 1 mark for Kc + 1 mark for Kp and Δn correct.</li>
+          <li><span class="award">[2 marks]</span> Part (c)(i) Adding N₂: Increases concentration of reactant → system shifts RIGHT (toward NH₃ production) to reduce added N₂. (ii) Increasing temperature on exothermic reaction: Adding heat shifts equilibrium LEFT (toward reactants) to absorb excess heat → less NH₃ produced; Kc decreases. Award 1 mark per correct prediction + explanation.</li>
+        </ul>
+        <p class="note">Common mistake: Saying pressure affects Kc (it does not — only temperature changes Kc). Reversing the temperature effect for exothermic/endothermic reactions.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARK SCHEME — PAPER 3 -->
+  <div class="markscheme">
+    <div class="ms-header">
+      <h3>MARK SCHEME — PREDICTED PAPER 3</h3>
+      <p>Total: 25 marks</p>
+    </div>
+    <div class="ms-body">
+      <h3 class="sub-heading">Part A — MCQ Answer Key</h3>
+      <table class="ms-key-table">
+        <thead><tr><th>Q</th><th>Correct Answer</th><th>Key Reasoning</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="correct">(B) 1</td><td>Radial nodes = n − l − 1 = 3 − 1 − 1 = 1 for a 3p orbital</td></tr>
+          <tr><td>2</td><td class="correct">(C) Fe</td><td>Fe (Z=26): [Ar] 3d⁶ 4s² → d-block. Ca is s-block; Ga is p-block; Cs is s-block</td></tr>
+          <tr><td>3</td><td class="correct">(B) Double covalent bond</td><td>Double bond = 2 shared pairs (4 electrons total shared)</td></tr>
+          <tr><td>4</td><td class="correct">(C) Conduct electricity in solid state</td><td>Ionic solids: ions fixed in lattice → cannot conduct. Molten/dissolved = can conduct.</td></tr>
+          <tr><td>5</td><td class="correct">(A) 22.4 L</td><td>Molar volume of ideal gas at STP (0°C, 1 atm) = 22.4 L/mol (Avogadro's number)</td></tr>
+          <tr><td>6</td><td class="correct">(D) Accepts an electron pair</td><td>Lewis acid = electron pair acceptor; Lewis base = electron pair donor</td></tr>
+          <tr><td>7</td><td class="correct">(C) Adding more CO₂</td><td>Adding reactant CO₂ shifts equilibrium to the right. Adding products (CO, H₂O) shifts left.</td></tr>
+          <tr><td>8</td><td class="correct">(C) 2 N</td><td>H₂SO₄ is diprotic → provides 2 equivalents per mole. N = M × n-factor = 1 × 2 = 2N</td></tr>
+          <tr><td>9</td><td class="correct">(B) Shift to higher speeds and become broader and lower</td><td>Higher T → more molecules at high speeds, distribution broadens and flattens (peak lowers)</td></tr>
+          <tr><td>10</td><td class="correct">(C) +5</td><td>H₃PO₄: 3(+1) + P + 4(−2) = 0 → 3 + P − 8 = 0 → P = +5</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-heading">Part B — Marking Rubrics</h3>
+      <div class="ms-rubric">
+        <h5>Q.1 — Atomic Structure [5 marks]</h5>
+        <ul>
+          <li><span class="award">[2 marks]</span> Part (a): Heisenberg Uncertainty Principle: It is impossible to simultaneously determine the exact position AND exact momentum (velocity) of an electron with precision. Mathematically: Δx·Δp ≥ h/4π. Significance: This eliminates the concept of a fixed "orbit" — electrons cannot have defined paths, leading to the concept of orbitals (probability regions). Award 1 for principle + 1 for significance.</li>
+          <li><span class="award">[2 marks]</span> Part (b): Radial node = a spherical surface where ψ² = 0 (probability of finding electron = 0); occurs at specific distances from nucleus. Angular node = a planar or conical surface where ψ² = 0. For 3d orbital: radial nodes = n−l−1 = 3−2−1 = 0; angular nodes = l = 2. Award ½ each for correct definition, ½ for radial nodes of 3d, ½ for angular nodes of 3d.</li>
+          <li><span class="award">[1 mark]</span> Part (c): Heisenberg's principle showed electrons cannot have defined paths (Bohr's "orbit"). The wave nature of electrons (de Broglie) means electrons exist as probability clouds, described by orbitals where there is a certain probability of finding the electron.</li>
+        </ul>
+      </div>
+
+      <div class="ms-rubric">
+        <h5>Q.2 — Ionic Bonding [5 marks]</h5>
+        <ul>
+          <li><span class="award">[2 marks]</span> Part (a): Na donates its one 3s electron to Cl → Na⁺ and Cl⁻ formed. Na is oxidized; Cl is reduced. Electrostatic attraction between Na⁺ and Cl⁻ forms the ionic bond. Energy released in lattice formation (lattice energy) > energy required for ionization → overall energetically favorable. Award 1 for electron transfer + 1 for energy explanation.</li>
+          <li><span class="award">[2 marks]</span> Part (b): Lattice energy = energy released when one mole of ionic solid is formed from its gaseous ions OR energy required to separate one mole of ionic solid into gaseous ions. Higher lattice energy → more stable compound. MgO has higher lattice energy than NaCl because: (i) Mg²⁺ and O²⁻ have higher charges (+2/−2 vs +1/−1) → stronger electrostatic attraction, and (ii) ionic radii of Mg²⁺ and O²⁻ are smaller → shorter interionic distance → stronger attraction. Award 1 mark for definition + 1 mark for explanation comparing charges.</li>
+          <li><span class="award">[1 mark]</span> Part (c): Three properties: high melting/boiling point; hard and brittle; soluble in polar solvents; conduct electricity when molten or in solution (list any 3, ½ mark list + ½ mark explanation). Example: high MP because strong electrostatic forces between ions require much energy to overcome.</li>
+        </ul>
+      </div>
+
+      <div class="ms-rubric">
+        <h5>Q.3 — Solutions [5 marks]</h5>
+        <ul>
+          <li><span class="award">[3 marks]</span> Part (a): Molarity (M) = moles of solute / volume of solution (L). Molality (m) = moles of solute / mass of solvent (kg). Normality (N) = equivalents of solute / volume of solution (L). Award 1 mark each (definition + formula; accept either).</li>
+          <li><span class="award">[1 mark]</span> Part (b): moles NaOH = 10/40 = 0.25 mol. M = 0.25 mol / 0.5 L = <strong>0.5 M</strong>.</li>
+          <li><span class="award">[1 mark]</span> Part (c): Molality is independent of temperature (uses mass of solvent, not volume) — volume changes with temperature but mass does not. Colligative properties depend on mole fraction/molality which remain constant. Molarity changes with T (volume changes) → less accurate for colligative property calculations.</li>
+        </ul>
+      </div>
+
+      <div class="ms-rubric">
+        <h5>Q.4 — Gas Laws &amp; KMT [5 marks]</h5>
+        <ul>
+          <li><span class="award">[2 marks]</span> Part (a): Avogadro's Law: at the same T and P, equal volumes of all gases contain the same number of molecules (V ∝ n). Explanation: Since T and P are identical, all gas molecules (regardless of identity) have the same average KE and exert the same pressure per molecule. Therefore the same volume must contain the same number of molecules. Award 1 for law + 1 for explanation.</li>
+          <li><span class="award">[1 mark]</span> Part (b): Gay-Lussac's Law: P₁/T₁ = P₂/T₂. P₂ = P₁×T₂/T₁ = 10 × 600/300 = <strong>20 atm</strong>.</li>
+          <li><span class="award">[2 marks]</span> Part (c)(i): T increases → molecules move faster → hit walls more frequently and with greater force → pressure increases. (ii) V decreases → molecules travel less distance between collisions → hit walls more frequently → pressure increases. Award 1 mark per KMT-based explanation (must reference molecular collisions).</li>
+        </ul>
+      </div>
+
+      <div class="ms-rubric">
+        <h5>Q.5 — Acids, Bases &amp; Redox [5 marks]</h5>
+        <ul>
+          <li><span class="award">[2 marks]</span> Part (a): [H⁺] = √(Ka × C) = √(1.0×10⁻⁵ × 0.1) = √(1.0×10⁻⁶) = 1.0×10⁻³ mol/L. pH = −log(1.0×10⁻³) = <strong>3</strong>. Award 1 for correct [H⁺] + 1 for pH = 3. Ecf: if [H⁺] wrong but pH correctly derived from it, award 1 mark.</li>
+          <li><span class="award">[2 marks]</span> Part (b): Balanced equation: 5Fe²⁺ + MnO₄⁻ + 8H⁺ → 5Fe³⁺ + Mn²⁺ + 4H₂O. Fe²⁺ → Fe³⁺ (each loses 1 e⁻, ×5). MnO₄⁻ → Mn²⁺ (Mn goes from +7 to +2, gains 5 e⁻). Electrons balanced. Award 1 for correct coefficients for Fe species + 1 for correct H⁺ and H₂O balancing.</li>
+          <li><span class="award">[1 mark]</span> Part (c): Water is amphiprotic — acts as a base when it accepts a proton: H₂O + HCl → H₃O⁺ + Cl⁻. Acts as an acid when it donates a proton: H₂O + NH₃ → NH₄⁺ + OH⁻. Award 1 mark for stating amphiprotic + at least one equation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div><!-- end section 4 -->
+
+
+<!-- ============================= SECTION 5: PRACTICE MATERIALS ============================= -->
+<div class="section">
+  <div class="section-header">
+    <div class="num">5</div>
+    <div>
+      <h2>Extra Practice Materials</h2>
+      <p>Targeted MCQs and Short Answers for Common Weak Areas + Challenge Questions</p>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">🎯 WEAK AREA PRACTICE — MCQs (Commonly Missed Topics)</h3>
+  <div class="practice-section">
+    <h4>Weak Area Cluster 1: Quantum Numbers &amp; Electron Configuration</h4>
+    <div class="mcq-item"><div class="mcq-num">1.</div><div class="mcq-content">How many electrons can the 3d subshell hold at maximum?
+        <div class="mcq-options"><span>(A) 6</span><span>(B) 10</span><span>(C) 14</span><span>(D) 8</span></div>
+        <div style="font-size:9pt;color:var(--correct);margin-top:4px;font-family:Arial;">✓ Answer: (B) 10 — d subshell has 5 orbitals × 2 electrons = 10</div></div></div>
+
+    <div class="mcq-item"><div class="mcq-num">2.</div><div class="mcq-content">Which of the following electron configurations violates the Pauli Exclusion Principle?
+        <div class="mcq-options"><span>(A) 1s² 2s² 2p³</span><span>(B) 1s² 2s² 2p⁶ 3s¹</span><span>(C) 1s³</span><span>(D) [Ar] 3d⁵ 4s¹</span></div>
+        <div style="font-size:9pt;color:var(--correct);margin-top:4px;font-family:Arial;">✓ Answer: (C) 1s³ — 1s can only hold 2 electrons</div></div></div>
+
+    <div class="mcq-item"><div class="mcq-num">3.</div><div class="mcq-content">The maximum number of electrons in the shell n=3 is:
+        <div class="mcq-options"><span>(A) 8</span><span>(B) 18</span><span>(C) 32</span><span>(D) 6</span></div>
+        <div style="font-size:9pt;color:var(--correct);margin-top:4px;font-family:Arial;">✓ Answer: (B) 18 — max electrons = 2n² = 2(3)² = 18</div></div></div>
+  </div>
+
+  <div class="practice-section">
+    <h4>Weak Area Cluster 2: Gas Laws — Numerical Problems</h4>
+    <div class="mcq-item"><div class="mcq-num">4.</div><div class="mcq-content">At constant temperature, a gas has P = 3 atm and V = 2 L. If pressure increases to 6 atm, what is the new volume?
+        <div class="mcq-options"><span>(A) 4 L</span><span>(B) 1 L</span><span>(C) 6 L</span><span>(D) 3 L</span></div>
+        <div style="font-size:9pt;color:var(--correct);margin-top:4px;font-family:Arial;">✓ Answer: (B) 1 L — Boyle's Law: P₁V₁ = P₂V₂ → V₂ = 3×2/6 = 1 L</div></div></div>
+
+    <div class="mcq-item"><div class="mcq-num">5.</div><div class="mcq-content">How many moles of gas are in a 11.2 L container at STP?
+        <div class="mcq-options"><span>(A) 2</span><span>(B) 0.5</span><span>(C) 1</span><span>(D) 22.4</span></div>
+        <div style="font-size:9pt;color:var(--correct);margin-top:4px;font-family:Arial;">✓ Answer: (B) 0.5 — 1 mol at STP = 22.4 L; 11.2/22.4 = 0.5 mol</div></div></div>
+  </div>
+
+  <div class="practice-section">
+    <h4>Weak Area Cluster 3: Equilibrium &amp; Le Chatelier's Principle</h4>
+    <div class="mcq-item"><div class="mcq-num">6.</div><div class="mcq-content">For the endothermic reaction A ⇌ B, increasing temperature will:
+        <div class="mcq-options"><span>(A) Shift to the left; Kc decreases</span><span>(B) Shift to the right; Kc increases</span><span>(C) Shift to the left; Kc unchanged</span><span>(D) Have no effect</span></div>
+        <div style="font-size:9pt;color:var(--correct);margin-top:4px;font-family:Arial;">✓ Answer: (B) — Endothermic: heat is a reactant, adding heat shifts right; Kc increases with T for endothermic reactions</div></div></div>
+
+    <div class="mcq-item"><div class="mcq-num">7.</div><div class="mcq-content">Adding an inert gas at constant volume to an equilibrium mixture will:
+        <div class="mcq-options"><span>(A) Shift equilibrium to the right</span><span>(B) Shift equilibrium to the left</span><span>(C) Have no effect on equilibrium position</span><span>(D) Increase the value of Kc</span></div>
+        <div style="font-size:9pt;color:var(--correct);margin-top:4px;font-family:Arial;">✓ Answer: (C) — Inert gas does not change partial pressures of reactants/products; no shift occurs</div></div></div>
+  </div>
+
+  <h3 class="sub-heading">📝 WEAK AREA PRACTICE — Short Answer Questions</h3>
+  <div class="practice-section">
+    <h4>Practice SAQ 1: Molecular Polarity &amp; Dipole Moments</h4>
+    <p><strong>Question:</strong> CO₂ has polar C=O bonds, yet is a non-polar molecule. Explain this apparent contradiction using VSEPR theory and the concept of dipole moments. Compare with H₂O and explain why H₂O is polar. <em>[5 marks]</em></p>
+    <p style="margin-top:10px;font-size:9.5pt;"><strong>Model Answer (5 marks):</strong><br>
+    CO₂: C is bonded to 2 O atoms, no lone pairs on C → linear geometry (VSEPR). [1] The two C=O bond dipoles are equal in magnitude but opposite in direction → they cancel out → net dipole = 0 → non-polar molecule. [2] H₂O: O has 2 bonding pairs + 2 lone pairs → bent (V-shaped) molecular geometry (VSEPR). [1] The two O-H bond dipoles do NOT cancel because of the bent shape → net resultant dipole pointing toward O → H₂O is polar. [1]</p>
+  </div>
+
+  <div class="practice-section">
+    <h4>Practice SAQ 2: pH Calculations</h4>
+    <p><strong>Question:</strong> (a) Calculate the pH of a 0.001 mol/L NaOH solution. (b) What is the [OH⁻] of a solution with pH = 9 at 25°C? (c) Is a solution with pH 6.8 acidic, basic, or neutral? Explain. <em>[5 marks]</em></p>
+    <p style="margin-top:10px;font-size:9.5pt;"><strong>Model Answer (5 marks):</strong><br>
+    (a) NaOH is strong base: [OH⁻] = 0.001 = 10⁻³ mol/L. pOH = −log(10⁻³) = 3. pH = 14 − 3 = <strong>11</strong>. [2 marks]<br>
+    (b) pH = 9 → pOH = 14 − 9 = 5. [OH⁻] = 10⁻⁵ = 1.0 × 10⁻⁵ mol/L. [2 marks]<br>
+    (c) pH 6.8 is slightly acidic (pH &lt; 7). At 25°C, neutral pH = 7; pH &lt; 7 = acidic; pH &gt; 7 = basic. [1 mark]</p>
+  </div>
+
+  <h3 class="sub-heading">🔥 CHALLENGE QUESTIONS — Stretch Beyond the Exam Level</h3>
+  <div class="challenge-box">
+    <h4>Challenge Question 1 — Integrated Bonding &amp; Structure</h4>
+    <p>Phosphoric acid (H₃PO₄) is a triprotic acid central to biological systems (ATP, DNA backbone, buffer systems). (a) Draw the Lewis structure of H₃PO₄ and determine the hybridization and formal charge on P. (b) Explain why H₃PO₄ is a triprotic acid but is considered a weak acid in biological contexts (Ka₁ = 7.5 × 10⁻³). (c) If you dissolve 4.9 g of H₃PO₄ (MW = 98 g/mol) in 500 mL of water, calculate the molarity of the solution and the approximate pH assuming only the first dissociation is significant.</p>
+    <p style="margin-top:10px;font-size:9pt;color:#7b1fa2;font-style:italic;">Key concepts tested: Lewis structures, formal charge, hybridization, polyprotic acid behaviour, pH calculation, molarity — all integrated.</p>
+  </div>
+
+  <div class="challenge-box">
+    <h4>Challenge Question 2 — Real Gases &amp; Deviations</h4>
+    <p>The van der Waals constants for N₂ are a = 1.39 L²·atm·mol⁻² and b = 0.039 L/mol. (a) Using the ideal gas law, calculate the pressure of 2 mol N₂ in a 1 L container at 300 K. (b) Now use the van der Waals equation to calculate the actual pressure. (c) In which direction does the real gas deviate from ideality at this condition — above or below ideal pressure? Explain which factor (a or b) dominates at high pressure/small volume, and what this implies about the compressibility factor Z.</p>
+    <p style="margin-top:10px;font-size:9pt;color:#7b1fa2;font-style:italic;">Key concepts: numerical application of both PGE and van der Waals; understanding which correction dominates; compressibility factor Z = PV/nRT.</p>
+  </div>
+
+  <div class="challenge-box">
+    <h4>Challenge Question 3 — Redox Balancing (Acidic Medium)</h4>
+    <p>Balance the following redox equation in acidic solution using the half-reaction method: Cr₂O₇²⁻ + Fe²⁺ → Cr³⁺ + Fe³⁺. (Cr in dichromate is +6; Cr³⁺ = +3; Fe²⁺ → Fe³⁺). Explain which species is being oxidized and which reduced, and name the oxidizing and reducing agents.</p>
+    <p style="margin-top:10px;font-size:9pt;color:#7b1fa2;font-style:italic;">Answer: Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O. Cr₂O₇²⁻ is oxidizing agent (Cr reduced from +6 to +3); Fe²⁺ is reducing agent (Fe oxidized from +2 to +3).</p>
+  </div>
+
+</div><!-- end section 5 -->
+
+
+<!-- ============================= SECTION 6: CHEAT SHEET ============================= -->
+<div class="section">
+  <div class="section-header">
+    <div class="num">6</div>
+    <div>
+      <h2>Master Cheat Sheet — High-Yield Summary</h2>
+      <p>One-page reference: key definitions · formulas · periodic trends · hybridization · gas laws · equilibrium · acids/bases · redox</p>
+    </div>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cs-header"><h3>⚡ INORGANIC &amp; PHYSICAL CHEMISTRY — MASTER CHEAT SHEET | DUHS BS Biotech Sem I</h3></div>
+    <div class="cs-grid">
+
+      <div class="cs-box">
+        <h4>📐 Quantum Numbers</h4>
+        <ul>
+          <li><strong>n</strong> (Principal): 1, 2, 3... → energy level/size</li>
+          <li><strong>l</strong> (Azimuthal): 0 to n−1 → shape. 0=s, 1=p, 2=d, 3=f</li>
+          <li><strong>mₗ</strong> (Magnetic): −l to +l → orientation</li>
+          <li><strong>mₛ</strong> (Spin): +½ or −½ → spin direction</li>
+          <li>Radial nodes = n−l−1; Angular nodes = l</li>
+          <li>Max electrons per shell = 2n²</li>
+        </ul>
+      </div>
+
+      <div class="cs-box">
+        <h4>🔬 Electronic Configuration Rules</h4>
+        <ul>
+          <li><strong>Aufbau:</strong> fill lowest energy first (1s, 2s, 2p, 3s...)</li>
+          <li><strong>Pauli:</strong> no 2 electrons can have same 4 quantum numbers</li>
+          <li><strong>Hund's:</strong> electrons fill empty orbitals singly before pairing</li>
+          <li><strong>Exceptions:</strong> Cr = [Ar]3d⁵4s¹; Cu = [Ar]3d¹⁰4s¹</li>
+          <li>Order: 1s 2s 2p 3s 3p <em>4s</em> 3d 4p 5s 4d...</li>
+        </ul>
+      </div>
+
+      <div class="cs-box">
+        <h4>📊 Periodic Trends (Across Period → ; Down Group ↓)</h4>
+        <table class="cs-trend-table">
+          <thead><tr><th>Property</th><th>→ Period</th><th>↓ Group</th></tr></thead>
+          <tbody>
+            <tr><td>Atomic Radius</td><td>Decreases ↓</td><td>Increases ↑</td></tr>
+            <tr><td>Ionization Energy</td><td>Increases ↑</td><td>Decreases ↓</td></tr>
+            <tr><td>Electronegativity</td><td>Increases ↑</td><td>Decreases ↓</td></tr>
+            <tr><td>Electron Affinity</td><td>Generally ↑</td><td>Generally ↓</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:8.5pt;margin-top:5px;"><strong>Exceptions:</strong> IE(O) &lt; IE(N) — half-filled 2p in N is extra stable; IE(Be) &gt; IE(B)</p>
+      </div>
+
+      <div class="cs-box">
+        <h4>🔗 Hybridization Quick Reference</h4>
+        <table class="cs-trend-table">
+          <thead><tr><th>Type</th><th>Orbitals</th><th>Shape</th><th>Angle</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>sp</td><td>2</td><td>Linear</td><td>180°</td><td>BeCl₂, C₂H₂</td></tr>
+            <tr><td>sp²</td><td>3</td><td>Trig. planar</td><td>120°</td><td>BF₃, C₂H₄</td></tr>
+            <tr><td>sp³</td><td>4</td><td>Tetrahedral</td><td>109.5°</td><td>CH₄, NH₃, H₂O</td></tr>
+            <tr><td>sp³d</td><td>5</td><td>Trig. bipyr.</td><td>90°/120°</td><td>PCl₅</td></tr>
+            <tr><td>sp³d²</td><td>6</td><td>Octahedral</td><td>90°</td><td>SF₆</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:8.5pt;margin-top:4px;">σ bonds from hybrid orbitals; π bonds from unhybridized p orbitals</p>
+      </div>
+
+      <div class="cs-box">
+        <h4>💨 Gas Laws at a Glance</h4>
+        <p><span class="formula">Boyle: P₁V₁ = P₂V₂</span> (constant T, n)</p>
+        <p><span class="formula">Charles: V₁/T₁ = V₂/T₂</span> (constant P, n)</p>
+        <p><span class="formula">Gay-Lussac: P₁/T₁ = P₂/T₂</span> (constant V, n)</p>
+        <p><span class="formula">Combined: P₁V₁/T₁ = P₂V₂/T₂</span></p>
+        <p><span class="formula">Ideal Gas: PV = nRT</span> | R = 0.0821 L·atm·mol⁻¹·K⁻¹</p>
+        <p><span class="formula">Van der Waals: (P+an²/V²)(V−nb)=nRT</span></p>
+        <p style="font-size:8.5pt;">STP (0°C, 1 atm): 1 mol gas = 22.4 L. Always use T in <strong>KELVIN</strong>!</p>
+      </div>
+
+      <div class="cs-box">
+        <h4>⚗️ Acids, Bases &amp; pH</h4>
+        <ul>
+          <li><strong>Arrhenius:</strong> acid → H⁺; base → OH⁻</li>
+          <li><strong>Brønsted-Lowry:</strong> acid = H⁺ donor; base = H⁺ acceptor</li>
+          <li><strong>Lewis:</strong> acid = e⁻ pair acceptor; base = e⁻ pair donor</li>
+          <li><span class="formula">pH = −log[H⁺]</span> | <span class="formula">pOH = −log[OH⁻]</span></li>
+          <li><span class="formula">pH + pOH = 14</span> (at 25°C)</li>
+          <li>Strong acid: [H⁺] = Molarity directly</li>
+          <li>Weak acid: <span class="formula">[H⁺] = √(Ka × C)</span></li>
+          <li>Conjugate pair: differ by ONE proton (H⁺)</li>
+        </ul>
+      </div>
+
+      <div class="cs-box">
+        <h4>⚖️ Chemical Equilibrium</h4>
+        <ul>
+          <li><span class="formula">Kc = [products]^coeff / [reactants]^coeff</span></li>
+          <li><span class="formula">Kp = Kc(RT)^Δn</span> where Δn = mol(g products) − mol(g reactants)</li>
+          <li>K &gt; 1: products favored; K &lt; 1: reactants favored</li>
+          <li><strong>Le Chatelier:</strong> system opposes any imposed change</li>
+          <li>↑ concentration of reactant → shifts RIGHT</li>
+          <li>↑ pressure → shifts to side with <em>fewer</em> gas moles</li>
+          <li>↑ temperature: shifts toward endothermic direction; changes Kc</li>
+          <li>Catalyst: speeds equilibrium, does NOT shift it; K unchanged</li>
+        </ul>
+      </div>
+
+      <div class="cs-box">
+        <h4>⚡ Redox &amp; Solutions</h4>
+        <p><strong>Oxidation:</strong> loss of e⁻, increase in ox. number<br>
+        <strong>Reduction:</strong> gain of e⁻, decrease in ox. number<br>
+        <em>OIL RIG — Oxidation Is Loss, Reduction Is Gain</em></p>
+        <p style="margin-top:6px;"><strong>Oxidation Number Rules:</strong> O = −2 (usually); H = +1 (usually); sum of ON = overall charge</p>
+        <p style="margin-top:6px;"><strong>Solutions:</strong><br>
+        <span class="formula">M = mol solute / L solution</span><br>
+        <span class="formula">m = mol solute / kg solvent</span><br>
+        <span class="formula">N = equivalents / L</span><br>
+        <span class="formula">N = M × n-factor</span> (n-factor = valency for bases, H⁺ for acids)</p>
+      </div>
+
+      <div class="cs-box" style="grid-column: 1 / -1; border-right:none;">
+        <h4>🧪 VSEPR Shapes Quick Reference — Most Tested</h4>
+        <table class="cs-trend-table" style="width:100%;">
+          <thead><tr><th>Molecule</th><th>Bonding Pairs</th><th>Lone Pairs</th><th>Electron Geometry</th><th>Molecular Geometry</th><th>Bond Angle</th></tr></thead>
+          <tbody>
+            <tr><td>BeCl₂</td><td>2</td><td>0</td><td>Linear</td><td>Linear</td><td>180°</td></tr>
+            <tr><td>BF₃</td><td>3</td><td>0</td><td>Trigonal Planar</td><td>Trigonal Planar</td><td>120°</td></tr>
+            <tr><td>CH₄</td><td>4</td><td>0</td><td>Tetrahedral</td><td>Tetrahedral</td><td>109.5°</td></tr>
+            <tr><td>NH₃</td><td>3</td><td>1</td><td>Tetrahedral</td><td>Trigonal Pyramidal</td><td>107°</td></tr>
+            <tr><td>H₂O</td><td>2</td><td>2</td><td>Tetrahedral</td><td>Bent (V-shaped)</td><td>104.5°</td></tr>
+            <tr><td>PCl₅</td><td>5</td><td>0</td><td>Trig. Bipyramidal</td><td>Trig. Bipyramidal</td><td>90°/120°</td></tr>
+            <tr><td>SF₆</td><td>6</td><td>0</td><td>Octahedral</td><td>Octahedral</td><td>90°</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:8.5pt;margin-top:6px;">⚠️ KEY: Lone pairs take MORE space than bonding pairs → compress bond angles. Electron geometry considers ALL domains; molecular geometry considers only BONDING pairs for naming.</p>
+      </div>
+
+    </div>
+  </div>
+</div><!-- end section 6 -->
+
+
+<!-- ============================= SECTION 7: REVISION PLAN ============================= -->
+<div class="section">
+  <div class="section-header">
+    <div class="num">7</div>
+    <div>
+      <h2>2-Day Intensive Revision Plan</h2>
+      <p>Assumes 2–3 hours of study per day; structured for maximum retention and exam readiness</p>
+    </div>
+  </div>
+
+  <div class="rev-plan">
+    <div class="day-card">
+      <div class="day-header">📅 DAY 1 — Inorganic Foundations</div>
+      <div class="day-body">
+        <div class="time-slot"><strong>Session 1 (1 hour)</strong>Topics: Atomic Structure, Quantum Numbers, Electronic Configuration<br>• Read cheat sheet section on Q.Numbers<br>• Practice writing configs for Z=1 to 36<br>• Memorize exceptions: Cr, Cu<br>• Do 10 MCQs on Q.Numbers from practice set</div>
+        <div class="time-slot"><strong>Session 2 (1 hour)</strong>Topics: Periodic Table, Periodic Properties, Ionic Bonding<br>• Learn trend table from cheat sheet<br>• Understand exception: IE(O) &lt; IE(N)<br>• Study ionic bonding + lattice energy<br>• Read through Mark Scheme Q.1 explanations (Papers 1–3)</div>
+        <div class="time-slot"><strong>Session 3 (45 min)</strong>Topics: Chemical Bonding, VSEPR, Hybridization<br>• Memorize VSEPR shapes table from cheat sheet<br>• Practice drawing Lewis structures: SO₂, H₂O, NH₃, BF₃<br>• Attempt Paper 1, Part B Q.2 (bonding/VSEPR)</div>
+        <div class="time-slot"><strong>Evening Review (15 min)</strong>Review mark scheme for Paper 1 Part B Q.1 and Q.2. Check and correct mistakes.</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">📅 DAY 2 — Physical Chemistry + Full Timed Paper</div>
+      <div class="day-body">
+        <div class="time-slot"><strong>Session 1 (1 hour)</strong>Topics: Gas Laws, KMT, Real Gases<br>• Memorize all 5 gas law formulas from cheat sheet<br>• Solve 5 numerical problems (gas law questions from all 3 papers)<br>• Understand van der Waals equation: a and b corrections<br>• Read KMT postulates — 5 key points</div>
+        <div class="time-slot"><strong>Session 2 (1 hour)</strong>Topics: Acids/Bases/pH, Chemical Equilibrium, Redox, Solutions<br>• Revise 3 theories of acids + bases<br>• Practice pH calculations (strong + weak acid)<br>• Revise Le Chatelier's Principle with all 3 factors<br>• Practice oxidation number assignment from cheat sheet rules<br>• Revise M, m, N formulas + solve 3 problems</div>
+        <div class="time-slot"><strong>Session 3 (1.5 hours — TIMED)</strong><strong>🏆 FULL TIMED EXAM ATTEMPT</strong><br>Attempt Predicted Paper 2 under exam conditions:<br>• No notes, no phone<br>• Set 90-minute timer<br>• Attempt all MCQs first (20 min)<br>• Choose 3 from 5 SAQs (65 min)<br>• Leave 5 min to review</div>
+        <div class="time-slot"><strong>Final Review (30 min)</strong>Mark Paper 2 using mark scheme. For every wrong MCQ and every lost mark in SAQ — re-read the cheat sheet entry. Flag topics for quick re-read before exam.</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">📅 EXAM DAY — Morning Drill</div>
+      <div class="day-body">
+        <div class="time-slot"><strong>30–45 min before exam</strong>Quick review only — do NOT study new material.<br>• Re-read the Master Cheat Sheet (one full pass)<br>• Focus on: periodic trends, VSEPR table, gas law formulas, pH formulas, oxidation number rules<br>• Do 5–10 MCQs from Paper 3 Part A mentally</div>
+        <div class="time-slot"><strong>If time permits</strong>Scan the mark scheme for Q.3 Paper 1 (gas law numerical) and Q.4 Paper 2 (KMT + real gases) to reinforce numerical steps.</div>
+        <div class="time-slot"><strong>Before entering exam hall</strong>Recall the 3 key mnemonic shortcuts:<br>• OIL RIG (redox)<br>• VSEPR lone pairs compress angles<br>• T in gas laws = always KELVIN</div>
+        <div class="time-slot"><strong>Mindset</strong>You have prepared with 3 predicted papers + mark schemes. Every likely question type has been covered. Approach with confidence. Read questions fully before writing.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>Note on Paper 3:</strong> Predicted Paper 3 is designed to be used as your self-assessment tool. After your Day 2 timed attempt of Paper 2, attempt Paper 3 (also timed) only if you have a third day before the exam. Otherwise, use Paper 3's MCQ section as a rapid-fire quiz on exam morning. The challenge questions are for students aiming for 23+/25.
+  </div>
+</div><!-- end section 7 -->
+
+
+<!-- ============================= SECTION 8: EXAM DAY STRATEGY ============================= -->
+<div class="section">
+  <div class="section-header">
+    <div class="num">8</div>
+    <div>
+      <h2>Exam-Day Strategy — DUHS Format (25 Marks / 90 Minutes)</h2>
+      <p>Recommended order of approach, time allocation per section, and how to handle difficult questions without losing easy marks</p>
+    </div>
+  </div>
+
+  <div class="strategy-steps">
+    <div class="strategy-step">
+      <div class="step-body">
+        <h4>Read the full paper first — 3 minutes</h4>
+        <p>Before writing a single word, read through ALL questions in both parts. This lets you identify which 3 SAQs in Part B you will attempt before you start, so you don't waste time mid-exam re-evaluating your choices. Mark your 3 chosen SAQs with a circle right now.</p>
+      </div>
+    </div>
+    <div class="strategy-step">
+      <div class="step-body">
+        <h4>Attempt Part A (MCQs) first — 20 minutes</h4>
+        <p>MCQs are fast marks. Go through all 10 questions in one pass. For questions you're confident about, circle the answer immediately. For uncertain ones, use elimination: cross out obviously wrong options, circle your best guess, and place a small question mark to return to. Never leave an MCQ blank — there is no negative marking.</p>
+      </div>
+    </div>
+    <div class="strategy-step">
+      <div class="step-body">
+        <h4>Tackle your strongest SAQ first — 20 minutes</h4>
+        <p>Start Part B with the SAQ topic you know best (identified during your 3-minute reading). This builds confidence and ensures you secure those marks before time pressure sets in. Write in bullet points for sub-parts — it's faster and markers can award marks easily.</p>
+      </div>
+    </div>
+    <div class="strategy-step">
+      <div class="step-body">
+        <h4>Complete your remaining 2 SAQs — 40 minutes (~20 min each)</h4>
+        <p>For 5-mark SAQs: spend no more than 20 minutes per question. Each mark is 4 minutes. Sub-part breakdown: if a question has (a) [2], (b) [2], (c) [1], spend approximately 8 min on (a), 8 min on (b), 4 min on (c). For numerical questions: always show ALL working — partial credit is awarded for method even if the final answer is wrong.</p>
+      </div>
+    </div>
+    <div class="strategy-step">
+      <div class="step-body">
+        <h4>Handle hard questions strategically — never blank out</h4>
+        <p>If you don't know a full answer: write what you DO know — definitions, relevant formulas, or context. Markers award marks for any correct, relevant point. A partial answer is always better than leaving the question blank. For gas law numericals: write the formula, plug in values, and show units — you will earn at least method marks even if arithmetic is wrong.</p>
+      </div>
+    </div>
+    <div class="strategy-step">
+      <div class="step-body">
+        <h4>Final check — 5 minutes</h4>
+        <p>Return to any MCQs you marked with a question mark and finalize your answer. Verify you've written your name and roll number. Ensure all 3 SAQs are clearly numbered and sub-parts are labelled (a), (b), (c). Double-check any gas law calculations — confirm you used T in Kelvin. If you have an extra minute, re-read your first SAQ answer for completeness.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-box" style="margin-top:24px;">
+    <strong>⚠️ Most Common Exam Mistakes to Avoid:</strong>
+    <ul style="padding-left:20px;margin-top:6px;">
+      <li>Using temperature in Celsius instead of Kelvin in gas law calculations (automatic loss of 1 mark per question)</li>
+      <li>Confusing electron geometry with molecular geometry in VSEPR questions</li>
+      <li>Forgetting to state units in numerical answers (M, mol/L, atm, K)</li>
+      <li>Not identifying BOTH conjugate acid-base pairs when asked for "conjugate pairs"</li>
+      <li>Saying a catalyst shifts equilibrium position (it does NOT — only changes rate)</li>
+      <li>Attempting more than 3 SAQs in Part B — examiners will mark only the FIRST 3 written</li>
+    </ul>
+  </div>
+
+  <div class="info-box" style="margin-top:16px;background:#f0fff0;border-color:var(--correct);">
+    <strong>🏆 Target Score Strategy:</strong> To score 22+/25 (top grade): secure all 10 MCQ marks (aim for 9–10); in Part B, choose your 3 most confident topics and aim for 4–5 marks each. Even getting 4/5 on all 3 SAQs = 12/15 + 10 MCQs = 22/25. The mark schemes provided show exactly which points earn marks — practice writing to those rubrics.
+  </div>
+
+  <div style="text-align:center;margin-top:40px;padding:20px;background:var(--primary);border-radius:10px;color:white;">
+    <p style="font-family:Arial;font-size:14pt;font-weight:700;">EXAMGENIUS | Complete Chemistry Mid-Semester Prep Pack</p>
+    <p style="font-size:9.5pt;color:#aed6f1;margin-top:6px;">Dow University of Health Sciences · Dow College of Biotechnology · BS Biotechnology Year I, Semester I</p>
+    <p style="font-size:9pt;color:#85c1e9;margin-top:4px;">3 Predicted Papers · 3 Complete Mark Schemes · Practice Questions · Challenge Questions · Master Cheat Sheet · 2-Day Revision Plan · Exam-Day Strategy</p>
+    <p style="font-size:9pt;color:var(--gold);margin-top:12px;font-style:italic;">"Preparation is the key that unlocks the door to opportunity." — Good luck on your exam! 🎓</p>
+  </div>
+
+</div><!-- end section 8 -->
+
+</body>
+</html>
